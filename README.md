@@ -1,11 +1,41 @@
-# My Personal Project
+# My Personal Library 
 
-## A subtitle
+## *What will the application do?*
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
-- item 4
+The Personal Library Application is designed to help users manage their book collection and track their reading progress. Its primary features include:
 
-An example of text with **bold** and *italic* fonts.  
+- **Library Management:** Allows users to add and remove books from their personal library, Books will include  details like the title, author, and number of pages.
+- **Reading Progress Tracking:** For books that are currently being read, the app tracks the most recent page read, the time spent reading during each session, and calculates total time spent reading once the book is finished.
+- **Reading Session Management:** Users can add reading sessions, during which they track how many pages they’ve read and how much time they've spent reading.
+- **Reading Status:** Each book will have a status indicating whether it is not started, currently being read, or finished, helping users monitor their reading progress.
+- **Reading History Overview:** The app provides a summary of all finished books and total time spent reading, offering an overview of the user’s reading history.
+
+## *Who will use it?*
+
+The application is intended for book lovers and readers who want to manage and track their personal library. Whether you own a large collection of books or want to track individual reading progress, this app provides the tools needed to stay organized.
+
+I created this app to meet my personal needs as an enthusiastic reader with a large home library, but it will be useful for anyone seeking to keep detailed records of their reading activities.
+
+## *User Stories* 
+
+- **Adding a Book to the Library:**
+As a user, I want to be able to add a book to my library, specifying details of the book such as the title, author, number of pages, reading status and reading session so that I can keep track of the books I own.
+
+- **Viewing Library List:**
+As a user, I want to be able to view a list of all the books in my library.
+
+- **Adding a Reading Session:**
+As a user, I want to add a reading session for a book I am currently reading, and when I finish the session, I want to store the number of pages read and minutes spent during the session.
+
+- **Updating Reading Progress:**
+As a user, I want to be able to update the reading progress of a book I am currently reading by recording the last page read and the time spent during each reading session.
+
+- **Marking a Book as Finished:**
+As a user, I want to be able to mark a book as finished and track how much total time I spent reading it, so I can see how long it took to complete the book.
+
+- **Viewing Finished Books:**
+As a user, I want to be able to view a list of all the books that I have finished, so I can review my completed reading history.
+
+- **Removing a Book from the Library:**
+As a user, I want to be able to remove a book from my library when I no longer wish to keep it.
+ 
