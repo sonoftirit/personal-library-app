@@ -1,0 +1,71 @@
+package model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+// Book class represent a single book in personla Library.
+// Each book will store information, such as title, author, number of pages, 
+// whether the book has been read or not, and it also has
+// list of reading sessions that tracks user progress through the book 
+public class Book {
+
+    private String title;                         // Title of the book
+    private String author;                        // Author of the book
+    private int totalPages;                       // Number of total pages in the book
+    private boolean isRead;                       // If the book is read or not read
+    private List<ReadingSession> readingSessions;  // list of reading sessions 
+
+    // Constructor of book class
+    //REQUIRES: title and author are not null, non-empty Strings and 
+    //          totalPages > 0 
+    //EFFECTS: Initializes a new book with given title, author and total number
+    //         of pages. Sets the reading status to false (not read)
+    //         and initialzies empty list of reading sessions.
+    public Book(String title, String author, int totalPages) {
+        this.title = title;
+        this.author = author;
+        this.totalPages = totalPages;
+        this.isRead = false;
+        this.readingSessions = new ArrayList<>();
+    }
+
+    //EFFECTS: Returns the title of the book 
+    public String getTitle() {
+        //stub
+        return this.title;
+    }
+
+    //EFFECTS: returns the author of the book 
+    public String getAuthor() {
+        //stub
+        return this.author;
+    }
+
+    //EFFECTS: returns the total pages of the book 
+    public int getTotalPages() {
+        //stub
+        return this.totalPages;
+    }
+
+    //EFFECTS: returns the status of the book whether its finished or not
+    public Boolean isFinished() {
+        //stub
+        return this.isRead;
+    }
+
+     
+    //REQUIRES: minutesRead > 0, lastPageRead > 0, lastPageRead <= totalPages,
+    //          lastPageRead >= the current last page read in previous sessions
+    //MODIFIES: this
+    //EFFECTS: Adds a new reading session with the given minutesRead and lastPageRead.
+    //        If the last page read equals the total number of pages, the book is marked as read.
+    public void addReadingSession(int minutesRead, int lastPageRead) {
+        // Method stub
+    }
+
+    //EFFECTS: Returns the list of reading sessions 
+    public List<ReadingSession> getReadingSessions() {
+        return readingSessions;
+    }
+
+}
