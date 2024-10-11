@@ -11,7 +11,6 @@ public class BookTest {
     Book testBook;
 
     @BeforeEach
-
     void runBefore() {
         testBook = new Book("testBook","A", 10);
     }
