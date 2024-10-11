@@ -11,7 +11,7 @@ public class ReadingSessionTest {
 
     @BeforeEach
     void runBefore() {
-    testReadingSession = new ReadingSession(10, 5);
+        testReadingSession = new ReadingSession(10, 5);
     }
 
     @Test

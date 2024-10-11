@@ -11,7 +11,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-public class LibraryTest{
+public class LibraryTest {
     Book testBook1;
     Book testBook2;
     Book testBook3;
@@ -99,7 +99,7 @@ public class LibraryTest{
 
     }
 
-     @Test
+    @Test
     void testGetBookByTitle() {
         testLibrary.addBook(testBook1);
         Book foundBook = testLibrary.getBookByTitle("testBook1");
@@ -128,25 +128,25 @@ public class LibraryTest{
     @Test
     void testGetReadBooks() {
     // Initially, there should be no read books
-    assertTrue(testLibrary.getReadBooks().isEmpty());
+        assertTrue(testLibrary.getReadBooks().isEmpty());
 
     // Add books, mark one as read, and verify
-    testLibrary.addBook(testBook1);
-    testLibrary.addBook(testBook2);
-    testBook1.addReadingSession(10, 10); // Marks book1 as read
+        testLibrary.addBook(testBook1);
+        testLibrary.addBook(testBook2);
+        testBook1.addReadingSession(10, 10); // Marks book1 as read
 
-    List<String> readBooks = testLibrary.getReadBooks();
-    assertEquals(1, readBooks.size());
-    assertTrue(readBooks.contains("testBook1"));
-    assertFalse(readBooks.contains("testBook2"));
+        List<String> readBooks = testLibrary.getReadBooks();
+        assertEquals(1, readBooks.size());
+        assertTrue(readBooks.contains("testBook1"));
+        assertFalse(readBooks.contains("testBook2"));
 
     // Mark the second book as read and verify again
-    testBook2.addReadingSession(15, 15); // Marks book2 as read
-    readBooks = testLibrary.getReadBooks();
-    assertEquals(2, readBooks.size());
-    assertTrue(readBooks.contains("testBook1"));
-    assertTrue(readBooks.contains("testBook2"));
-}
+        testBook2.addReadingSession(15, 15); // Marks book2 as read
+        readBooks = testLibrary.getReadBooks();
+        assertEquals(2, readBooks.size());
+        assertTrue(readBooks.contains("testBook1"));
+        assertTrue(readBooks.contains("testBook2"));
+    }
 
 
 }
