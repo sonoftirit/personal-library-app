@@ -28,7 +28,7 @@ public class Library {
     //         removes it and returns true. Otherwise
     //         returns false
     public boolean removeBook(String title) {
-        for(Book book : books) {
+        for (Book book : books) {
             if (book.getTitle().equalsIgnoreCase(title)) {
                 return books.remove(book);
                 

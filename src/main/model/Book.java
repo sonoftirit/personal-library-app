@@ -81,11 +81,12 @@ public class Book {
 
     //EFFECTS: Returns a string representation of the book, including its title, author, 
     //          total number of pages, and whether the book has been read.
-   @Override
+    @Override
     public String toString() {
-        return "[ title = " + title + ", author = " + author + ", pages = " + totalPages +
-               ", isRead = " + isRead + " ]";
+        return "[ title = " + title + ", author = " + author + ", pages = " + totalPages 
+                +  ", isRead = " + isRead + " ]";
     }
+
 
 
 }

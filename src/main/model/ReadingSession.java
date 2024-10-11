@@ -11,7 +11,7 @@ public class ReadingSession {
     //Constructor of ReadingSession
     //REQUIRES: minutesRead > 0 and lastPageRead > readingSession.getLastPageRead();
     //EFFECTS: constructs a new reading session with 
-    public ReadingSession(int minutesRead, int lastPageRead){
+    public ReadingSession(int minutesRead, int lastPageRead) {
         this.minutesRead = minutesRead;
         this.lastPageRead = lastPageRead;
     }
