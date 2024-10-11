@@ -15,7 +15,7 @@ public class Book {
     private boolean isRead;                       // If the book is read or not read
     private List<ReadingSession> readingSessions;  // list of reading sessions 
 
-    // Constructor of book class
+    //Constructor of book class
     //REQUIRES: title and author are not null, non-empty Strings and 
     //          totalPages > 0 
     //EFFECTS: Initializes a new book with given title, author and total number
@@ -72,7 +72,7 @@ public class Book {
     public int getTotalMinutesRead() {
         int totalMinutes = 0;
         for (ReadingSession session: readingSessions) {
-            totalMinutes = session.getMinutesRead();
+            totalMinutes += session.getMinutesRead();
         }
 
         return totalMinutes;
