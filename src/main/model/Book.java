@@ -31,25 +31,21 @@ public class Book {
 
     //EFFECTS: Returns the title of the book 
     public String getTitle() {
-        //stub
         return this.title;
     }
 
     //EFFECTS: returns the author of the book 
     public String getAuthor() {
-        //stub
         return this.author;
     }
 
     //EFFECTS: returns the total pages of the book 
     public int getTotalPages() {
-        //stub
         return this.totalPages;
     }
 
     //EFFECTS: returns the status of the book whether its finished or not
-    public Boolean isFinished() {
-        //stub
+    public Boolean isRead() {
         return this.isRead;
     }
 
@@ -60,12 +56,36 @@ public class Book {
     //EFFECTS: Adds a new reading session with the given minutesRead and lastPageRead.
     //        If the last page read equals the total number of pages, the book is marked as read.
     public void addReadingSession(int minutesRead, int lastPageRead) {
-        // Method stub
+        readingSessions.add(new ReadingSession(minutesRead, lastPageRead));
+        if (lastPageRead == totalPages) {
+            isRead = true;
+        }
     }
 
     //EFFECTS: Returns the list of reading sessions 
     public List<ReadingSession> getReadingSessions() {
         return readingSessions;
     }
+
+    //EFFECTS; return the total number of minutes read for this book summing up
+    //         all the minutes read in the reading session
+    public int getTotalMinutesRead() {
+        int totalMinutes = 0;
+        for (ReadingSession session: readingSessions) {
+            totalMinutes = session.getMinutesRead();
+        }
+
+        return totalMinutes;
+    }
+
+
+    //EFFECTS: Returns a string representation of the book, including its title, author, 
+    //          total number of pages, and whether the book has been read.
+   @Override
+    public String toString() {
+        return "[ title = " + title + ", author = " + author + ", pages = " + totalPages +
+               ", isRead = " + isRead + " ]";
+    }
+
 
 }
