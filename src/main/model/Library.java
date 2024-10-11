@@ -1,0 +1,91 @@
+package model;
+
+import java.util.ArrayList;
+import java.util.List;
+
+// Represents a library where you can see collection of books 
+// you can add Books to Library or remove books from library 
+// you can view all your books or read books only 
+public class Library {
+
+    private List<Book> books;
+
+    //EFFECTS: Initializes a new empty library
+    public Library() {
+        books = new ArrayList<>();
+    }
+
+    //REQUIRES: book is not null 
+    //MODIFIES: this
+    //EFFECTS: adds the given book to Library 
+    public void addBook(Book book) {
+        books.add(book);
+    }
+
+    //REQUIRES: title is not null 
+    //MODIFIES: this
+    //EFFECTS: If a book with given title exists in the library
+    //         removes it and returns true. Otherwise
+    //         returns false
+    public boolean removeBook(String title) {
+        for(Book book : books) {
+            if (book.getTitle().equalsIgnoreCase(title)) {
+                return books.remove(book);
+                
+            }
+        }
+
+        return false;
+    }
+
+    
+    //REQUIRES: title is non-null
+    //MODIFIES: none
+    //EFFECTS: Returns the book with the given title if it exists, 
+    //         otherwise returns null.
+    public Book getBookByTitle(String title) {
+        for (Book book : books) {
+            if (book.getTitle().equalsIgnoreCase(title)) {
+                return book;
+            }
+        }
+        return null;
+    }
+
+    
+    //REQUIRES: none
+    //MODIFIES: none
+    //EFFECTS: Returns a list of all books in the library.
+    public List<Book> getListBooks() {
+        return books;
+    }
+
+
+    //EFFETCS: returns the list of titles of all books in library 
+    public List<String> getAllBookTitles() {
+        List<String> bookTitles = new ArrayList<>();
+
+        for (Book book : books) {
+            bookTitles.add(book.getTitle());
+        }
+        return bookTitles;
+
+    }
+
+
+    //REQUIRES: none
+    //MODIFIES: none
+    //EFFECTS: Returns a list of titles of the books that have been read (isRead is true).
+    public List<String> getReadBooks() {
+        List<String> readBookTitles = new ArrayList<>();
+        for (Book book : books) {
+            if (book.isRead()) {
+                readBookTitles.add(book.getTitle());
+            }
+        }
+        return readBookTitles;
+    }
+
+
+
+}
