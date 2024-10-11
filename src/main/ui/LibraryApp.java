@@ -63,6 +63,7 @@ public class LibraryApp {
 
     // MODIFIES: this
     // EFFECTS: processes user command
+    @SuppressWarnings("methodlength")
     private void processCommand(String command) {
         switch (command) {
             case "a":
@@ -147,6 +148,7 @@ public class LibraryApp {
 
     // MODIFIES: this
     // EFFECTS: adds a reading session for a selected book
+    @SuppressWarnings("methodlength")
     private void doAddReadingSession() {
         System.out.print("Enter the title of the book to add a reading session for: ");
         String title = input.next();
@@ -161,10 +163,10 @@ public class LibraryApp {
         int minutesRead = input.nextInt();
         System.out.print("Enter the last page read: ");
         int lastPageRead = input.nextInt();
-
-        if (minutesRead > 0 && lastPageRead > 0 && lastPageRead <= book.getTotalPages() &&
-            (book.getReadingSessions().isEmpty() || lastPageRead >= 
-             book.getReadingSessions().get(book.getReadingSessions().size() - 1).getLastPageRead())) {
+        
+        if (minutesRead > 0 && lastPageRead > 0 && lastPageRead <= book.getTotalPages() 
+                && (book.getReadingSessions().isEmpty() || lastPageRead 
+                >= book.getReadingSessions().get(book.getReadingSessions().size() - 1).getLastPageRead())) {
 
             book.addReadingSession(minutesRead, lastPageRead);
             System.out.println("Reading session added.");
@@ -198,7 +200,7 @@ public class LibraryApp {
 
         if (book != null && !book.getReadingSessions().isEmpty()) {
             int lastPageRead = book.getReadingSessions()
-                .get(book.getReadingSessions().size() - 1).getLastPageRead();
+                    .get(book.getReadingSessions().size() - 1).getLastPageRead();
             System.out.println("Last page read: " + lastPageRead);
         } else if (book == null) {
             System.out.println("Book not found in the library.");
