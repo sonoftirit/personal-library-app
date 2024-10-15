@@ -26,6 +26,7 @@ public class BookTest {
 
     @Test
     void testAddSingleReadingSessionBookFinish() {
+        assertFalse(testBook.isRead());
         testBook.addReadingSession(10, 10);
         assertEquals(1, testBook.getReadingSessions().size());
         assertTrue(testBook.isRead());
