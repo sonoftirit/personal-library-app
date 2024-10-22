@@ -38,4 +38,9 @@ As a user, I want to be able to view a list of all the books that I have finishe
 
 - **Removing a Book from the Library:**
 As a user, I want to be able to remove a book from my library when I no longer wish to keep it.
- 
+
+- **Saving the application:**
+As a user, I want to be able to save my library to file (if I so choose)
+
+- **Load the application:**
+As a user, I want to be able to be able to load my library from file (if I so choose) 
