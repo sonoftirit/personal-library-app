@@ -2,6 +2,7 @@ package persistence;
 
 import model.Library;
 import org.json.JSONObject;
+
 import java.io.*;
 
 // Represents a writer that writes JSON representation of library to file
@@ -16,9 +17,9 @@ public class JsonWriter {
     }
 
     // MODIFIES: this
-    // EFFECTS: opens writer; throws FileNotFoundException if destination file cannot be opened for writing
+    // EFFECTS: opens writer; throws FileNotFoundException if file cannot be opened
     public void open() throws FileNotFoundException {
-        writer = new PrintWriter(destination);
+        writer = new PrintWriter(new File(destination));
     }
 
     // MODIFIES: this
@@ -40,4 +41,3 @@ public class JsonWriter {
         writer.print(json);
     }
 }
-
