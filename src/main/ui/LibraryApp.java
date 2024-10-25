@@ -2,20 +2,28 @@ package ui;
 
 import model.Book;
 import model.Library;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
 
-
-//Represents a console-based application for managing a personal library.
-//Allows the user to add, view, and remove books, 
-//as well as manage reading sessions.
+// Represents a console-based application for managing a personal library,
+// allowing the user to add, view, and remove books, 
+// as well as manage reading sessions and save/load the library.
 public class LibraryApp {
+    private static final String JSON_STORE = "./data/library.json";
     private Library library;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
     private Scanner input;
 
     // EFFECTS: runs the library application
     public LibraryApp() {
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
         runLibrary();
     }
 
@@ -58,6 +66,8 @@ public class LibraryApp {
         System.out.println("\ts -> add a reading session");
         System.out.println("\tm -> view total minutes read for a book");
         System.out.println("\tp -> view last page read for a book");
+        System.out.println("\tsave -> save library to file");
+        System.out.println("\tload -> load library from file");
         System.out.println("\tq -> quit");
     }
 
@@ -86,6 +96,12 @@ public class LibraryApp {
                 break;
             case "p":
                 doViewLastPageRead();
+                break;
+            case "save":
+                saveLibrary();
+                break;
+            case "load":
+                loadLibrary();
                 break;
             default:
                 System.out.println("Selection not valid...");
@@ -206,6 +222,30 @@ public class LibraryApp {
             System.out.println("Book not found in the library.");
         } else {
             System.out.println("No reading sessions recorded for this book.");
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: saves the library to file
+    private void saveLibrary() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(library);
+            jsonWriter.close();
+            System.out.println("Saved library to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads library from file
+    private void loadLibrary() {
+        try {
+            library = jsonReader.read();
+            System.out.println("Loaded library from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
 }
