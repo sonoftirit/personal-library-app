@@ -3,6 +3,8 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONObject;
+
 // Book class represent a single book in personla Library.
 // Each book will store information, such as title, author, number of pages, 
 // whether the book has been read or not, and it also has
@@ -76,6 +78,15 @@ public class Book {
         }
 
         return totalMinutes;
+    }
+
+     // EFFECTS: returns this book as a JSON object
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("title", title);
+        json.put("author", author);
+        json.put("pages", totalPages);
+        return json;
     }
 
 
