@@ -100,7 +100,7 @@ public class Book implements Writable {
         return json;
     }
 
-      // EFFECTS: returns reading sessions as a JSON array
+    // EFFECTS: returns reading sessions as a JSON array
     private JSONArray sessionsToJson() {
         JSONArray jsonArray = new JSONArray();
         for (ReadingSession session : readingSessions) {
