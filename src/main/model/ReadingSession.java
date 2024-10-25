@@ -30,9 +30,6 @@ public class ReadingSession implements Writable {
         return json;
     }
 
-
-    
-
     //EFFECTS: returns the number of minutes read 
     public int getMinutesRead() {
         return this.minutesRead;

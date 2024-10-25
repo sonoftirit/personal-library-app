@@ -1,0 +1,10 @@
+{"books": [{
+    "pages": 10,
+    "author": "mirac",
+    "readingSessions": [{
+        "lastPageRead": 10,
+        "minutesRead": 10
+    }],
+    "isRead": true,
+    "title": "Mustafa"
+}]}

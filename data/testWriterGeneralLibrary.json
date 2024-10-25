@@ -1,0 +1,25 @@
+{"books": [
+    {
+        "pages": 180,
+        "author": "F. Scott Fitzgerald",
+        "readingSessions": [
+            {
+                "lastPageRead": 90,
+                "minutesRead": 60
+            },
+            {
+                "lastPageRead": 180,
+                "minutesRead": 60
+            }
+        ],
+        "isRead": true,
+        "title": "The Great Gatsby"
+    },
+    {
+        "pages": 600,
+        "author": "Herman Melville",
+        "readingSessions": [],
+        "isRead": false,
+        "title": "Moby Dick"
+    }
+]}
