@@ -1,15 +1,16 @@
 package model;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import org.json.JSONArray;
 import org.json.JSONObject;
+import persistence.Writable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 // Represents a library where you can see collection of books 
 // you can add Books to Library or remove books from library 
 // you can view all your books or read books only 
-public class Library {
+public class Library implements Writable{
 
     private List<Book> books;
 
@@ -89,23 +90,24 @@ public class Library {
         return readBookTitles;
     }
 
-     // EFFECTS: returns the library as a JSON object
-    public JSONObject toJson() {
-        JSONObject json = new JSONObject();
-        json.put("name", name);
-        json.put("books", booksToJson());
-        return json;
-    }
+     // EFFECTS: returns books in this library as a JSON array within a JSON object
+     @Override
+     public JSONObject toJson() {
+         JSONObject json = new JSONObject();
+         json.put("books", booksToJson());
+         return json;
+     }
+ 
+     // EFFECTS: returns books in this library as a JSON array
+     private JSONArray booksToJson() {
+         JSONArray jsonArray = new JSONArray();
+         for (Book book : books) {
+             jsonArray.put(book.toJson());
+         }
+         return jsonArray;
+     }
 
-    // EFFECTS: returns books in this library as a JSON array
-    private JSONArray booksToJson() {
-        JSONArray jsonArray = new JSONArray();
-        for (Book book : books) {
-            jsonArray.put(book.toJson());
-        }
-        return jsonArray;
-    }
-
+  
 
 
 }

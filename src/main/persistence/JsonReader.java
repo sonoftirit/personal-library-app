@@ -34,10 +34,8 @@ public class JsonReader {
         return contentBuilder.toString();
     }
 
-    // EFFECTS: parses library from JSON object and returns it
     private Library parseLibrary(JSONObject jsonObject) {
-        String name = jsonObject.getString("name");
-        Library library = new Library(name);
+        Library library = new Library();
         addBooks(library, jsonObject);
         return library;
     }
