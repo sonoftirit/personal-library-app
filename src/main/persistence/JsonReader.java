@@ -48,6 +48,7 @@ public class JsonReader {
         }
     }
 
+    
     private Book parseBook(JSONObject jsonObject) {
         String title = jsonObject.getString("title");
         String author = jsonObject.getString("author");

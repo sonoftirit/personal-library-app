@@ -12,7 +12,7 @@ import persistence.Writable;
 // Each book will store information, such as title, author, number of pages, 
 // whether the book has been read or not, and it also has
 // list of reading sessions that tracks user progress through the book 
-public class Book implements Writable{
+public class Book implements Writable {
 
     private String title;                         // Title of the book
     private String author;                        // Author of the book
@@ -88,17 +88,17 @@ public class Book implements Writable{
         this.isRead = isRead;
     }
 
-  // EFFECTS: returns this book as a JSON object
-  @Override
-  public JSONObject toJson() {
-      JSONObject json = new JSONObject();
-      json.put("title", title);
-      json.put("author", author);
-      json.put("pages", totalPages);
-      json.put("isRead", isRead);
-      json.put("readingSessions", sessionsToJson());
-      return json;
-  }
+    // EFFECTS: returns this book as a JSON object
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("title", title);
+        json.put("author", author);
+        json.put("pages", totalPages);
+        json.put("isRead", isRead);
+        json.put("readingSessions", sessionsToJson());
+        return json;
+    }
 
       // EFFECTS: returns reading sessions as a JSON array
     private JSONArray sessionsToJson() {

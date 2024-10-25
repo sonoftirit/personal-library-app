@@ -6,7 +6,7 @@ import persistence.Writable;
 
 //Represents a reading session for Book each reading session will have 
 //number of minutes read and last page read.
-public class ReadingSession implements Writable{
+public class ReadingSession implements Writable {
 
     private int minutesRead;
     private int lastPageRead;
