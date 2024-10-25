@@ -225,7 +225,7 @@ public class LibraryApp {
         }
     }
 
-    // MODIFIES: this
+        // MODIFIES: this
     // EFFECTS: saves the library to file
     private void saveLibrary() {
         try {
