@@ -3,13 +3,16 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
+
+import persistence.Writable;
 
 // Book class represent a single book in personla Library.
 // Each book will store information, such as title, author, number of pages, 
 // whether the book has been read or not, and it also has
 // list of reading sessions that tracks user progress through the book 
-public class Book {
+public class Book implements Writable{
 
     private String title;                         // Title of the book
     private String author;                        // Author of the book
@@ -80,13 +83,30 @@ public class Book {
         return totalMinutes;
     }
 
-     // EFFECTS: returns this book as a JSON object
-    public JSONObject toJson() {
-        JSONObject json = new JSONObject();
-        json.put("title", title);
-        json.put("author", author);
-        json.put("pages", totalPages);
-        return json;
+    //EFFECTS: setts the book to read or not read
+    public void setIsRead(boolean isRead) {
+        this.isRead = isRead;
+    }
+
+  // EFFECTS: returns this book as a JSON object
+  @Override
+  public JSONObject toJson() {
+      JSONObject json = new JSONObject();
+      json.put("title", title);
+      json.put("author", author);
+      json.put("pages", totalPages);
+      json.put("isRead", isRead);
+      json.put("readingSessions", sessionsToJson());
+      return json;
+  }
+
+      // EFFECTS: returns reading sessions as a JSON array
+    private JSONArray sessionsToJson() {
+        JSONArray jsonArray = new JSONArray();
+        for (ReadingSession session : readingSessions) {
+            jsonArray.put(session.toJson());
+        }
+        return jsonArray;
     }
 
 

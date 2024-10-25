@@ -90,24 +90,23 @@ public class Library implements Writable{
         return readBookTitles;
     }
 
-     // EFFECTS: returns books in this library as a JSON array within a JSON object
-     @Override
-     public JSONObject toJson() {
-         JSONObject json = new JSONObject();
-         json.put("books", booksToJson());
-         return json;
-     }
- 
-     // EFFECTS: returns books in this library as a JSON array
-     private JSONArray booksToJson() {
-         JSONArray jsonArray = new JSONArray();
-         for (Book book : books) {
-             jsonArray.put(book.toJson());
-         }
-         return jsonArray;
-     }
+       // EFFECTS: returns this library as a JSON object
+       @Override
+       public JSONObject toJson() {
+           JSONObject json = new JSONObject();
+           json.put("books", booksToJson());
+           return json;
+       }
+   
+       // EFFECTS: returns books in this library as a JSON array
+       private JSONArray booksToJson() {
+           JSONArray jsonArray = new JSONArray();
+           for (Book book : books) {
+               jsonArray.put(book.toJson());
+           }
+           return jsonArray;
+       }
 
-  
 
 
 }
