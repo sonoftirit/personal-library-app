@@ -215,6 +215,7 @@ public class LibraryGuiApp extends JFrame {
         }
     }
 
+    //EFFECTS: runs the main menthod
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new LibraryGuiApp().setVisible(true));
     }
