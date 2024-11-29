@@ -3,16 +3,20 @@ package ui;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.IOException;
 import java.util.List;
 import model.Book;
 import model.Library;
+import model.Event;
+import model.EventLog;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
 /**
- * Represents the main graphical user interface for the library management
- * system.
+ * Represents the main graphical user interface for the library management system.
+ * Integrates event logging for all user actions.
  */
 public class LibraryGuiApp extends JFrame {
     private Library library; // the library being managed
@@ -29,6 +33,14 @@ public class LibraryGuiApp extends JFrame {
         jsonReader = new JsonReader("./data/library.json");
         jsonWriter = new JsonWriter("./data/library.json");
         initializeUI();
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                printLog();
+                System.exit(0);
+            }
+        });
     }
 
     /**
@@ -79,13 +91,11 @@ public class LibraryGuiApp extends JFrame {
             JTextField titleField = new JTextField();
             JTextField authorField = new JTextField();
             JTextField pagesField = new JTextField();
-
             Object[] fields = {
                     "Title:", titleField,
                     "Author:", authorField,
                     "Total Pages:", pagesField
             };
-
             int option = JOptionPane.showConfirmDialog(
                     LibraryGuiApp.this, fields, "Add a New Book", JOptionPane.OK_CANCEL_OPTION);
 
@@ -97,6 +107,8 @@ public class LibraryGuiApp extends JFrame {
                     Book book = new Book(title, author, pages);
                     library.addBook(book);
                     tableModel.updateData(library.getListBooks());
+                    JOptionPane.showMessageDialog(LibraryGuiApp.this,
+                            "Book added successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
                 } catch (NumberFormatException ex) {
                     JOptionPane.showMessageDialog(LibraryGuiApp.this,
                             "Invalid input! Please enter valid details.", "Error", JOptionPane.ERROR_MESSAGE);
@@ -215,7 +227,17 @@ public class LibraryGuiApp extends JFrame {
         }
     }
 
-    //EFFECTS: runs the main menthod
+    /**
+     * EFFECTS: Prints all logged events to the console.
+     */
+    private void printLog() {
+        System.out.println("Event Log:");
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event.toString());
+        }
+    }
+
+    //EFFECTS: runs the main method
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new LibraryGuiApp().setVisible(true));
     }
