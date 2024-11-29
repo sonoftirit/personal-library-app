@@ -64,3 +64,9 @@ As a user, I want to be able to be able to load my library from file (if I so ch
 - Book marked as read: Harry Potter
 - Tue Nov 28 20:26:03 PST 2024
 - Book removed by title: Harry Potter
+
+# Phase 4 task 3
+Reflection on UML Design
+The UML class diagram shows a clear separation of concerns between the model, persistence, and UI components. The Library class manages Book objects effectively, while JsonReader and JsonWriter handle persistence independently. The GUI, represented by LibraryGuiApp, integrates well with the Library and displays data using BookTableModel.
+
+If given more time, I would improve event logging by adopting an Observer Pattern, allowing the EventLog to automatically track changes in the model without requiring manual calls in each method. This would reduce coupling and improve maintainability. Additionally, further modularizing the LibraryGuiApp by separating GUI initialization from user interaction logic would simplify future enhancements and testing. While these changes might increase initial effort, they would improve the system's flexibility and robustness over time.
