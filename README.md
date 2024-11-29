@@ -44,3 +44,14 @@ As a user, I want to be able to save my library to file (if I so choose)
 
 - **Load the application:**
 As a user, I want to be able to be able to load my library from file (if I so choose) 
+
+# **Instructions for End User:** 
+- You can generate the first required action related to the user story "adding multiple books to the library" by clicking the "Add Book" button at the top of the application. Enter the book's details (title, author, and total pages) in the dialog that appears, then click OK to add the book.
+
+- You can generate the second required action related to the user story "adding multiple books to the library" by selecting a book in the table and clicking the "Mark as Read" button. This updates the book's status to "Read" in the table.
+
+- You can locate my visual component by viewing the table in the center of the application. This table dynamically displays all books in the library, including their title, author, total pages, and read status. It updates automatically when books are added, removed, or marked as read.
+
+- You can save the state of my application by clicking the "Save Library" button at the top of the application. This saves the current library state to a file, and a confirmation message will appear upon success.
+
+- You can reload the state of my application by clicking the "Load Library" button at the top of the application. This loads a previously saved library state from a file, and a confirmation message will appear upon success.
