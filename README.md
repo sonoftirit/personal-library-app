@@ -55,3 +55,12 @@ As a user, I want to be able to be able to load my library from file (if I so ch
 - You can save the state of my application by clicking the "Save Library" button at the top of the application. This saves the current library state to a file, and a confirmation message will appear upon success.
 
 - You can reload the state of my application by clicking the "Load Library" button at the top of the application. This loads a previously saved library state from a file, and a confirmation message will appear upon success.
+
+# Phase 4 Task 2 
+- Event Log:
+- Tue Nov 28 20:23:45 PST 2024
+- Book added: Harry Potter
+- Tue Nov 28 20:25:12 PST 2024
+- Book marked as read: Harry Potter
+- Tue Nov 28 20:26:03 PST 2024
+- Book removed by title: Harry Potter
