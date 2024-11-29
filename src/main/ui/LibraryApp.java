@@ -164,7 +164,6 @@ public class LibraryApp {
 
     // MODIFIES: this
     // EFFECTS: adds a reading session for a selected book
-    @SuppressWarnings("methodlength")
     private void doAddReadingSession() {
         System.out.print("Enter the title of the book to add a reading session for: ");
         String title = input.next();
@@ -248,4 +247,6 @@ public class LibraryApp {
             System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
+
+    
 }
