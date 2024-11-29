@@ -21,28 +21,27 @@ public class Library implements Writable {
 
     //REQUIRES: book is not null 
     //MODIFIES: this
-    //EFFECTS: adds the given book to Library 
+    //EFFECTS: adds the given book to Library and logs the event
     public void addBook(Book book) {
         books.add(book);
+        EventLog.getInstance().logEvent(new Event("Book added: " + book.getTitle()));
     }
 
     //REQUIRES: title is not null 
     //MODIFIES: this
     //EFFECTS: If a book with given title exists in the library
-    //         removes it and returns true. Otherwise
+    //         removes it, logs the event, and returns true. Otherwise
     //         returns false
     public boolean removeBook(String title) {
         for (Book book : books) {
             if (book.getTitle().equalsIgnoreCase(title)) {
+                EventLog.getInstance().logEvent(new Event("Book removed: " + title));
                 return books.remove(book);
-                
             }
         }
-
         return false;
     }
 
-    
     //REQUIRES: title is non-null
     //MODIFIES: none
     //EFFECTS: Returns the book with the given title if it exists, 
@@ -56,7 +55,6 @@ public class Library implements Writable {
         return null;
     }
 
-    
     //REQUIRES: none
     //MODIFIES: none
     //EFFECTS: Returns a list of all books in the library.
@@ -64,18 +62,14 @@ public class Library implements Writable {
         return books;
     }
 
-
     //EFFETCS: returns the list of titles of all books in library 
     public List<String> getAllBookTitles() {
         List<String> bookTitles = new ArrayList<>();
-
         for (Book book : books) {
             bookTitles.add(book.getTitle());
         }
         return bookTitles;
-
     }
-
 
     //REQUIRES: none
     //MODIFIES: none
@@ -109,24 +103,27 @@ public class Library implements Writable {
 
     // MODIFIES: this
     // EFFECTS: removes the book with the given title from the library
-    //          if no such book exists, does nothing
+    //          if no such book exists, does nothing and logs the event
     public void removeBookByTitle(String title) {
-        books.removeIf(book -> book.getTitle().equalsIgnoreCase(title));
+        books.removeIf(book -> {
+            boolean removed = book.getTitle().equalsIgnoreCase(title);
+            if (removed) {
+                EventLog.getInstance().logEvent(new Event("Book removed by title: " + title));
+            }
+            return removed;
+        });
     }
 
     // MODIFIES: this
     // EFFECTS: marks the book with the given title as read
-    //          if no such book exists, does nothing
+    //          if no such book exists, does nothing and logs the event
     public void markBookAsRead(String title) {
-
         for (Book book : books) {
             if (book.getTitle().equalsIgnoreCase(title)) {
                 book.setIsRead(true); // Assuming `setRead` is a method in your Book class
+                EventLog.getInstance().logEvent(new Event("Book marked as read: " + title));
+                return;
             }
         }
     }
-
-
-
-
 }
