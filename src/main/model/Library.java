@@ -107,6 +107,26 @@ public class Library implements Writable {
         return jsonArray;
     }
 
+    // MODIFIES: this
+    // EFFECTS: removes the book with the given title from the library
+    //          if no such book exists, does nothing
+    public void removeBookByTitle(String title) {
+        books.removeIf(book -> book.getTitle().equalsIgnoreCase(title));
+    }
+
+    // MODIFIES: this
+    // EFFECTS: marks the book with the given title as read
+    //          if no such book exists, does nothing
+    public void markBookAsRead(String title) {
+
+        for (Book book : books) {
+            if (book.getTitle().equalsIgnoreCase(title)) {
+                book.setIsRead(true); // Assuming `setRead` is a method in your Book class
+            }
+        }
+    }
+
+
 
 
 }
