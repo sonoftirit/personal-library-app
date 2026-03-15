@@ -56,7 +56,7 @@ As a user, I want to be able to be able to load my library from file (if I so ch
 
 - You can reload the state of my application by clicking the "Load Library" button at the top of the application. This loads a previously saved library state from a file, and a confirmation message will appear upon success.
 
-# Phase 4 Task 2 
+# Event Log
 - Event Log:
 - Tue Nov 28 20:23:45 PST 2024
 - Book added: Harry Potter
@@ -65,7 +65,7 @@ As a user, I want to be able to be able to load my library from file (if I so ch
 - Tue Nov 28 20:26:03 PST 2024
 - Book removed by title: Harry Potter
 
-# Phase 4 task 3
+# UML Diagram 
 Reflection on UML Design
 The UML class diagram shows a clear separation of concerns between the model, persistence, and UI components. The Library class manages Book objects effectively, while JsonReader and JsonWriter handle persistence independently. The GUI, represented by LibraryGuiApp, integrates well with the Library and displays data using BookTableModel.
 
