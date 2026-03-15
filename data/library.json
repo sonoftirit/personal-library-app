@@ -1,10 +1,16 @@
-{"books": [{
-    "pages": 10,
-    "author": "mirac",
-    "readingSessions": [{
-        "lastPageRead": 10,
-        "minutesRead": 10
-    }],
-    "isRead": true,
-    "title": "Mustafa"
-}]}
+{"books": [
+    {
+        "pages": 10,
+        "author": "Author 1 ",
+        "readingSessions": [],
+        "isRead": false,
+        "title": "Book1 "
+    },
+    {
+        "pages": 10,
+        "author": "athur 2 ",
+        "readingSessions": [],
+        "isRead": false,
+        "title": "book 2 "
+    }
+]}
